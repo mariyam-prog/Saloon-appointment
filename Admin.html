@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Salon Admin</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #fff5f7;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+h1 {
+    color: #9d3d60;
+    text-align: center;
+}
+
+.card {
+    background: white;
+    padding: 18px;
+    margin-bottom: 15px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+}
+
+.card p {
+    margin: 8px 0;
+}
+
+.delete-btn {
+    background: #d9534f;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.empty {
+    text-align: center;
+    color: #777;
+    margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Salon Admin</h1>
+
+<div id="appointments"></div>
+
+</div>
+
+<script>
+
+function showAppointments() {
+
+    let appointments =
+        JSON.parse(localStorage.getItem("appointments")) || [];
+
+    let box = document.getElementById("appointments");
+
+    box.innerHTML = "";
+
+    if (appointments.length === 0) {
+
+        box.innerHTML =
+        '<div class="empty">No appointments yet.</div>';
+
+        return;
+    }
+
+    appointments.forEach(function(item, index) {
+
+        box.innerHTML += `
+        <div class="card">
+
+            <p><strong>Customer:</strong> ${item.name}</p>
+
+            <p><strong>Mobile:</strong> ${item.mobile}</p>
+
+            <p><strong>Service:</strong> ${item.service}</p>
+
+            <p><strong>Staff:</strong> ${item.staff}</p>
+
+            <p><strong>Date:</strong> ${item.date}</p>
+
+            <p><strong>Time:</strong> ${item.time}</p>
+
+            <button
+            class="delete-btn"
+            onclick="deleteAppointment(${index})">
+            Delete
+            </button>
+
+        </div>
+        `;
+    });
+}
+
+function deleteAppointment(index) {
+
+    let appointments =
+        JSON.parse(localStorage.getItem("appointments")) || [];
+
+    appointments.splice(index, 1);
+
+    localStorage.setItem(
+        "appointments",
+        JSON.stringify(appointments)
+    );
+
+    showAppointments();
+}
+
+showAppointments();
+
+</script>
+
+</body>
+</html>

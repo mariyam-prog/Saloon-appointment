@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Salon Appointment</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff5f7;
+    }
+
+    .header {
+      background: #8e3a59;
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+    }
+
+    .header h1 {
+      margin: 0;
+    }
+
+    .header p {
+      margin-bottom: 0;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 20px auto;
+      padding: 20px;
+    }
+
+    .booking-box {
+      background: white;
+      padding: 22px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #8e3a59;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+      margin-bottom: 6px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      background: #8e3a59;
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #702d46;
+    }
+
+    #message {
+      display: none;
+      margin-top: 20px;
+      padding: 15px;
+      background: #e8f8ed;
+      border-radius: 8px;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <h1>Beauty Salon</h1>
+    <p>Book Your Appointment</p>
+  </div>
+
+  <div class="container">
+
+    <div class="booking-box">
+
+      <h2>Appointment Booking</h2>
+
+      <form id="appointmentForm">
+
+        <label>Customer Name</label>
+        <input
+          type="text"
+          id="customerName"
+          placeholder="Enter your name"
+          required
+        >
+
+        <label>Mobile Number</label>
+        <input
+          type="tel"
+          id="mobile"
+          placeholder="Enter mobile number"
+          required
+        >
+
+        <label>Select Service</label>
+        <select id="service" required>
+          <option value="">Choose a service</option>
+          <option>Hair Cut - ₹300</option>
+          <option>Facial - ₹700</option>
+          <option>Hair Spa - ₹900</option>
+          <option>Manicure - ₹500</option>
+          <option>Pedicure - ₹600</option>
+        </select>
+
+        <label>Select Staff</label>
+        <select id="staff" required>
+          <option value="">Choose staff</option>
+          <option>Any Available Staff</option>
+          <option>Staff 1</option>
+          <option>Staff 2</option>
+          <option>Staff 3</option>
+        </select>
+
+        <label>Appointment Date</label>
+        <input
+          type="date"
+          id="appointmentDate"
+          required
+        >
+
+        <label>Appointment Time</label>
+        <input
+          type="time"
+          id="appointmentTime"
+          required
+        >
+
+        <button type="submit">
+          Book Appointment
+        </button>
+
+      </form>
+
+      <div id="message"></div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    // Do not allow past dates
+    const dateInput =
+      document.getElementById("appointmentDate");
+
+    const today = new Date()
+      .toISOString()
+      .split("T")[0];
+
+    dateInput.min = today;
+
+
+    // Booking form
+    document
+      .getElementById("appointmentForm")
+      .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name =
+          document.getElementById("customerName").value;
+
+        const mobile =
+          document.getElementById("mobile").value;
+
+        const service =
+          document.getElementById("service").value;
+
+        const staff =
+          document.getElementById("staff").value;
+
+        const date =
+          document.getElementById("appointmentDate").value;
+
+        const time =
+          document.getElementById("appointmentTime").value;
+
+
+        // Create appointment
+        const appointment = {
+          name: name,
+          mobile: mobile,
+          service: service,
+          staff: staff,
+          date: date,
+          time: time
+        };
+
+
+        // Save appointment on phone
+        let appointments =
+          JSON.parse(
+            localStorage.getItem("appointments")
+          ) || [];
+
+        appointments.push(appointment);
+
+        localStorage.setItem(
+          "appointments",
+          JSON.stringify(appointments)
+        );
+
+
+        // Confirmation message
+        const message =
+          document.getElementById("message");
+
+        message.style.display = "block";
+
+        message.innerHTML =
+          "✅ <b>Appointment Booked!</b><br><br>" +
+          "Customer: " + name + "<br>" +
+          "Service: " + service + "<br>" +
+          "Staff: " + staff + "<br>" +
+          "Date: " + date + "<br>" +
+          "Time: " + time;
+
+
+        // Clear form
+        document
+          .getElementById("appointmentForm")
+          .reset();
+
+      });
+
+  </script>
+
+</body>
+</html>
+
+
